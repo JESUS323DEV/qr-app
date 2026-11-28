@@ -285,11 +285,12 @@ const WEBS_Y_CARTAS = [
 // Pestaña Ejemplos, subpestaña Miniwebs (la de por defecto): miniwebs hechas en el Editor (copias en Supabase, en /demo/slug)
 // con su captura (src/assets/capturas/<slug>.webp)
 const MINIWEBS = [
-  { slug: 'lilac-nails', nombre: 'Lilac Nails', etiqueta: 'Estudio de uñas' },
-  { slug: 'barberia-cuervo', nombre: 'Barbería Cuervo', etiqueta: 'Barbería' },
-  { slug: 'restaurante-brasas', nombre: 'Restaurante Brasas', etiqueta: 'Restaurante' },
-  { slug: 'peluqueria-styles', nombre: 'Peluquería Styles', etiqueta: 'Peluquería' },
-  { slug: 'delicias-de-barcelona', nombre: 'Delicias de Barcelona', etiqueta: 'Pastelería' },
+  { slug: 'unas-style', nombre: 'Uñas Style', etiqueta: 'Estudio de uñas' },
+  { slug: 'barberia-style', nombre: 'Barbería Style', etiqueta: 'Barbería' },
+  { slug: 'bar-restaurante', nombre: 'Bar Restaurante', etiqueta: 'Restaurante' },
+  { slug: 'central-style', nombre: 'Central Style', etiqueta: 'Peluquería' },
+  { slug: 'pasteleria-ana', nombre: 'Pastelería Ana', etiqueta: 'Pastelería' },
+  { slug: 'empanadas-merlo', nombre: 'Empanadas Merlo', etiqueta: 'Empanadas' },
 ].map(m => ({ foto: captura(m.captura ?? m.slug), nombre: m.nombre, titulo: m.nombre, etiqueta: m.etiqueta, ruta: `/demo/${m.slug}` }))
 
 /* El hero es una miniweb, con la misma estructura que las de los clientes:
@@ -339,7 +340,7 @@ function QrMostraq() {
 }
 
 // Las capturas que pasan una tras otra en el móvil del hero, y cada cuánto cambian
-const CAPTURAS_HERO = ['lilac-nails', 'barberia-cuervo', 'restaurante-brasas']
+const CAPTURAS_HERO = ['unas-style', 'barberia-style', 'bar-restaurante']
 const CAMBIO_CAPTURA_MS = 4000
 
 function MockupMiniweb({ activo }) {

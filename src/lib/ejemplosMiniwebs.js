@@ -5,6 +5,13 @@ const CAPTURAS = import.meta.glob('../assets/capturas/*.webp', { eager: true, im
 export const captura = archivo => CAPTURAS[`../assets/capturas/${archivo}.webp`]
 
 export const MINIWEBS_DEL_EDITOR = [
+  { slug: 'unas-style', nombre: 'Uñas Style', sector: 'Estudio de uñas', tematica: 'belleza' },
+  { slug: 'barberia-style', nombre: 'Barbería Style', sector: 'Barbería', tematica: 'belleza' },
+  { slug: 'central-style', nombre: 'Central Style', sector: 'Peluquería y belleza', tematica: 'belleza' },
+  { slug: 'bar-restaurante', nombre: 'Bar Restaurante', sector: 'Restaurante', tematica: 'comida' },
+  { slug: 'pasteleria-ana', nombre: 'Pastelería Ana', sector: 'Pastelería', tematica: 'comida' },
+  { slug: 'empanadas-merlo', nombre: 'Empanadas Merlo', sector: 'Empanadas', tematica: 'comida' },
+  // Las anteriores: solo en el catálogo («Ver todas»); en la portada salen las de arriba
   { slug: 'peluqueria-styles', nombre: 'Peluquería Styles', sector: 'Peluquería', tematica: 'belleza' },
   { slug: 'salon-maral', nombre: 'Salón Maral', tematica: 'belleza' },
   { slug: 'lilac-nails', nombre: 'Lilac Nails', sector: 'Estudio de uñas', tematica: 'belleza' },
