@@ -13,6 +13,7 @@ Están en `reglas-de-trabajo.md`. Leerlas antes de tocar nada.
 | `reglas-de-trabajo.md` | Las reglas de trabajo con Jesús |
 | `ideas.md` | Lista de ideas sueltas, una línea cada una, con su estado |
 | `plan-panel-miniweb.md` | Plan grande: datos por miniweb y panel del cliente |
+| `plan-enlaces.md` | Plan: Enlaces, un linktree propio con diseños separados (el de Vanessa, el base) |
 | `sesiones/` | Un resumen por día de trabajo |
 
 ## Cómo se usa
