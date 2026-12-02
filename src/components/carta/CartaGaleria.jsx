@@ -2,6 +2,7 @@ import { estiloPrecio, ZOOM_NOMBRE } from './precio'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { ALERGENOS } from '../../cartas'
+import { AlergenosDePlato } from './Alergenos'
 import Img from '../Img'
 import Ofertas from './Ofertas'
 import EnlaceNegocio, { ladoEnlace } from './EnlaceNegocio'
@@ -81,9 +82,7 @@ function Visor({ platos, inicio, cerrar }) {
               <h2 className="font-demo-heading text-[2.2rem] font-bold leading-[1.02] text-white">{p.nombre}</h2>
               <p className="mt-[0.3rem] text-[1.3rem] font-bold text-demo-accent" style={estiloPrecio('var(--demo-accent)')}>{p.precio}</p>
               {p.descripcion && <p className="mt-[0.5rem] text-[1rem] leading-[1.45] text-white/85">{p.descripcion}</p>}
-              {p.alergenos?.length > 0 && (
-                <p className="mt-[0.4rem] text-[0.88rem] text-white/65">Alérgenos: {p.alergenos.map(a => ALERGENOS[a]?.nombre.toLowerCase()).join(', ')}</p>
-              )}
+              <AlergenosDePlato lista={p.alergenos} className="mt-[0.4rem] text-white/70" />
             </div>
           </section>
         ))}

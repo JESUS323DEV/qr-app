@@ -8,7 +8,8 @@ import { marcaDePrueba } from '../lib/prueba'
 // Estilos de carta que existen (los que se pueden probar con ?diseno=)
 const ESTILOS_CARTA = new Set(Object.values(FAMILIAS).map(f => f.carta).filter(Boolean))
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { cartas, fotoDe, rutaCarta, ALERGENOS } from '../cartas'
+import { cartas, fotoDe, rutaCarta } from '../cartas'
+import { AlergenosDePlato, conAlergenos } from '../components/carta/Alergenos'
 import DemoPager from '../components/DemoPager'
 import EnlaceNegocio, { ladoEnlace } from '../components/carta/EnlaceNegocio'
 import DemoHomeButton from '../components/DemoHomeButton'
@@ -98,23 +99,6 @@ function FilaPestanas({ children }) {
   )
 }
 
-function Alergenos({ lista }) {
-  if (!lista?.length) return null
-  return (
-    <ul className="mt-[0.45rem] flex flex-wrap gap-[0.3rem]">
-      {lista.map(a => (
-        <li
-          key={a}
-          title={ALERGENOS[a]?.nombre}
-          className="rounded-full border border-demo-text/20 px-[0.45rem] py-[0.05rem] text-[0.68rem] font-semibold text-demo-muted"
-        >
-          {ALERGENOS[a]?.corto}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 function MenuDia({ menu }) {
   // Perfil de belleza o de tienda: en el hueco del menú del día van las ofertas
   if (menu.ofertas) return <div className="rounded-[1.1rem] bg-demo-surface px-[1rem] py-[1rem]"><Ofertas menu={menu} estilo="base" /></div>
@@ -154,7 +138,7 @@ function Seccion({ seccion }) {
               <p className="shrink-0 font-semibold text-demo-primary" style={estiloPrecio('var(--demo-primary)')}>{p.precio}</p>
             </div>
             {p.descripcion && <p className="mt-[0.15rem] text-[0.88rem] leading-[1.45] text-demo-muted">{p.descripcion}</p>}
-            <Alergenos lista={p.alergenos} />
+            <AlergenosDePlato lista={p.alergenos} className="mt-[0.45rem] text-demo-muted" />
           </li>
         ))}
       </ul>
@@ -378,7 +362,9 @@ export default function CartaPage(props) {
 }
 
 // grupoQr: el grupo de copias al que apunta el QR por el que se ha entrado (para las flechas del Vistazo)
-function Carta({ carta, negocio, demo = false, incrustada = false, grupoQr = null }) {
+function Carta({ carta: cartaCompleta, negocio, demo = false, incrustada = false, grupoQr = null }) {
+  // Con la casilla "Mostrar alérgenos" desmarcada, los platos salen sin alérgenos (ni iconos ni "Ver alérgenos")
+  const carta = conAlergenos(cartaCompleta)
   const lado = ladoEnlace(carta, 'derecha')
   // ?grupo=nombre (Vistazo en /admin): las flechas recorren las copias de ese grupo
   const secuenciaGrupo = useSecuenciaGrupo(grupoQr)
@@ -386,7 +372,6 @@ function Carta({ carta, negocio, demo = false, incrustada = false, grupoQr = nul
   const [modo, setModo] = useState(carta?.menuDia ? 'menu' : 'carta')
   const [seccionActiva, setSeccionActiva] = useState(carta?.secciones?.[0]?.nombre)
   const [idioma, setIdioma] = useState(carta?.idiomas?.[0] ?? 'ES')
-  const [verAlergenos, setVerAlergenos] = useState(false)
 
   useEffect(() => {
     if (!negocio) return
@@ -539,29 +524,6 @@ function Carta({ carta, negocio, demo = false, incrustada = false, grupoQr = nul
         <div className="min-h-0 flex-[0_1_auto] overflow-y-auto px-[1.25rem] py-[0.9rem] [scrollbar-width:none]">
           {modo === 'menu' && carta.menuDia && <MenuDia menu={carta.menuDia} />}
           {seccion && <Seccion seccion={seccion} />}
-
-          {/* Leyenda de alérgenos */}
-          {seccion && (
-            <div className="mt-[1.25rem]">
-              <button
-                type="button"
-                onClick={() => setVerAlergenos(v => !v)}
-                className="text-[0.85rem] font-semibold underline underline-offset-[0.25em]"
-              >
-                {verAlergenos ? 'Ocultar alérgenos' : 'Ver qué significa cada alérgeno'}
-              </button>
-              {verAlergenos && (
-                <ul className="mt-[0.7rem] grid grid-cols-2 gap-x-[1rem] gap-y-[0.35rem] text-[0.82rem] text-demo-muted">
-                  {Object.values(ALERGENOS).map(a => (
-                    <li key={a.corto} className="flex items-center gap-[0.45rem]">
-                      <span className="rounded-full border border-demo-text/20 px-[0.45rem] text-[0.68rem] font-semibold">{a.corto}</span>
-                      {a.nombre}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
         </div>
 
       </main>

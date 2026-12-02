@@ -2,6 +2,7 @@ import { estiloPrecio, ZOOM_NOMBRE } from './precio'
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { ALERGENOS } from '../../cartas'
+import { AlergenosDePlato, ICONOS_ALERGENO } from './Alergenos'
 import Img from '../Img'
 import Ofertas from './Ofertas'
 import EnlaceNegocio, { ladoEnlace } from './EnlaceNegocio'
@@ -16,9 +17,6 @@ import EnlaceNegocio, { ladoEnlace } from './EnlaceNegocio'
    para que Tailwind las encuentre. */
 
 const RAYA = 'border-t border-demo-text/15'
-
-// Abreviaturas de los alérgenos de un plato, en pequeño
-const abreviaturas = lista => (lista?.length ? lista.map(a => ALERGENOS[a]?.corto).join(' · ') : '')
 
 function MenuDia({ menu }) {
   // Perfil de belleza o de tienda: en el hueco del menú del día van las ofertas
@@ -75,12 +73,8 @@ function Seccion({ seccion }) {
                 <div className="flex items-start justify-between gap-[1rem]">
                   <div className="min-w-0 flex-1">
                     <p className="text-[0.95rem] font-medium leading-tight [@media(min-height:46rem)]:text-[1rem] [@media(min-height:56rem)]:text-[1.06rem]">{p.nombre}</p>
-                    {(p.descripcion || p.alergenos?.length > 0) && (
-                      <p className="mt-[0.05rem] text-[0.8rem] text-demo-muted [@media(min-height:46rem)]:text-[0.86rem]">
-                        {p.descripcion}
-                        {p.alergenos?.length > 0 && <span className="text-[0.9em]"> {abreviaturas(p.alergenos)}</span>}
-                      </p>
-                    )}
+                    {p.descripcion && <p className="mt-[0.05rem] text-[0.8rem] text-demo-muted [@media(min-height:46rem)]:text-[0.86rem]">{p.descripcion}</p>}
+                    <AlergenosDePlato lista={p.alergenos} className="mt-[0.15rem] text-demo-muted" />
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-[0.25rem]">
                     <div className="relative h-[3.5rem] w-[3.5rem] overflow-hidden rounded-[0.4rem] bg-demo-text/10 [@media(min-height:46rem)]:h-[4rem] [@media(min-height:46rem)]:w-[4rem] [@media(min-height:56rem)]:h-[4.5rem] [@media(min-height:56rem)]:w-[4.5rem]">
@@ -95,12 +89,8 @@ function Seccion({ seccion }) {
                     <p className="text-[0.95rem] font-medium leading-tight [@media(min-height:46rem)]:text-[1rem] [@media(min-height:56rem)]:text-[1.06rem]">{p.nombre}</p>
                     <p className="shrink-0 font-demo-heading text-[1rem] text-demo-primary [@media(min-height:46rem)]:text-[1.08rem]" style={estiloPrecio('var(--demo-primary)')}>{p.precio}</p>
                   </div>
-                  {(p.descripcion || p.alergenos?.length > 0) && (
-                    <p className="mt-[0.05rem] truncate text-[0.8rem] text-demo-muted [@media(min-height:46rem)]:text-[0.86rem]">
-                      {p.descripcion}
-                      {p.alergenos?.length > 0 && <span className="text-[0.9em]"> {abreviaturas(p.alergenos)}</span>}
-                    </p>
-                  )}
+                  {p.descripcion && <p className="mt-[0.05rem] truncate text-[0.8rem] text-demo-muted [@media(min-height:46rem)]:text-[0.86rem]">{p.descripcion}</p>}
+                  <AlergenosDePlato lista={p.alergenos} className="mt-[0.15rem] text-demo-muted" />
                 </>
               )}
             </li>
@@ -111,7 +101,7 @@ function Seccion({ seccion }) {
   )
 }
 
-// Hoja con lo que significa cada abreviatura; solo los alérgenos que salen en la carta
+// Hoja con los alérgenos que salen en la carta, con su icono
 function HojaAlergenos({ claves, cerrar }) {
   useEffect(() => {
     const alPulsar = e => e.key === 'Escape' && cerrar()
@@ -135,11 +125,15 @@ function HojaAlergenos({ claves, cerrar }) {
           </button>
         </div>
         <ul className="mt-[0.9rem] grid grid-cols-2 gap-x-[1rem] gap-y-[0.4rem] text-[0.95rem]">
-          {claves.map(a => (
-            <li key={a}>
-              <span className="font-bold text-[color:var(--c-alergenos,var(--demo-primary))]">{ALERGENOS[a].corto}</span> {ALERGENOS[a].nombre}
-            </li>
-          ))}
+          {claves.map(a => {
+            const Icono = ICONOS_ALERGENO[a]
+            return (
+              <li key={a} className="flex items-center gap-[0.45rem]">
+                <Icono className="h-[1.1rem] w-[1.1rem] shrink-0 text-[color:var(--c-alergenos,var(--demo-primary))]" strokeWidth={2} aria-hidden="true" />
+                {ALERGENOS[a].nombre}
+              </li>
+            )
+          })}
         </ul>
         <p className="mt-[1rem] text-[0.88rem] leading-[1.4] text-demo-muted">Si tienes alguna alergia o intolerancia, pregúntanos antes de pedir.</p>
       </div>

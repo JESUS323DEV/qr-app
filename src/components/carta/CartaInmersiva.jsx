@@ -1,7 +1,7 @@
 import { estiloPrecio, ZOOM_NOMBRE } from './precio'
 import { Editable } from '../../lib/edicionPanel'
 import { useState } from 'react'
-import { ALERGENOS } from '../../cartas'
+import { AlergenosDePlato } from './Alergenos'
 import Img from '../Img'
 import Ofertas from './Ofertas'
 import EnlaceNegocio, { ladoEnlace } from './EnlaceNegocio'
@@ -62,15 +62,7 @@ function Seccion({ seccion }) {
                 {p.antes && <span className="ml-[0.4rem] text-[0.8rem] font-normal text-white/60 line-through">{p.antes}</span>}
               </p>
               {p.descripcion && <p className="mt-[0.3rem] text-[0.8rem] leading-[1.35] text-white/75 [@media(min-height:50rem)]:text-[0.88rem]">{p.descripcion}</p>}
-              {p.alergenos?.length > 0 && (
-                <ul className="mt-[0.4rem] flex flex-wrap gap-[0.25rem]">
-                  {p.alergenos.map(a => (
-                    <li key={a} title={ALERGENOS[a]?.nombre} className="rounded-full border border-white/30 px-[0.4rem] py-[0.02rem] text-[0.65rem] font-semibold text-white/75">
-                      {ALERGENOS[a]?.corto}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <AlergenosDePlato lista={p.alergenos} className="mt-[0.4rem] text-white/75" />
             </div>
           </li>
         ))}

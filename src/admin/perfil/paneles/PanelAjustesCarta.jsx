@@ -66,6 +66,21 @@ export default function PanelAjustesCarta({ datosEnBruto, cambiosExtra, cambiarE
   if (!datos) return null
   return (
     <div role="tabpanel" className="grid gap-[1rem] rounded-[0.75rem] p-[0.85rem] ring-1 ring-zinc-200">
+      {/* Los alérgenos de los platos (iconos debajo de cada plato y el enlace Ver alérgenos): se enseñan salvo que se desmarque. Se guarda solo el "no" (mostrarAlergenos: false) */}
+      <label className="flex cursor-pointer items-start gap-[0.5rem] text-[0.88rem]">
+        <input
+          type="checkbox"
+          checked={datos.mostrarAlergenos !== false}
+          onChange={e => cambiarExtra('mostrarAlergenos', e.target.checked ? undefined : false)}
+          className="mt-[0.15rem] h-[1.1rem] w-[1.1rem] shrink-0"
+        />
+        <span>
+          Mostrar alérgenos
+          <span className="block text-[0.78rem] text-zinc-400">
+            Debajo de cada plato, un desplegable con los iconos. Desmarcado, no se ve ninguno ni el enlace Ver alérgenos. Los negocios tienen que informar de los alérgenos de otra forma si los ocultan.
+          </span>
+        </span>
+      </label>
       {/* Los grupos de la carta: la fila de nombres que sale en la pestaña de la carta, y cada uno con sus platos */}
       {grupos.length > 0 && (
       <Plegable titulo={datos.ofertas ? 'Grupos de servicios' : 'Grupos de la carta'} elegido={`${grupos.length} ${grupos.length === 1 ? 'grupo' : 'grupos'}`}>

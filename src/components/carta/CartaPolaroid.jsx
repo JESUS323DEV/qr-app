@@ -2,6 +2,7 @@ import { estiloPrecio, ZOOM_NOMBRE } from './precio'
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { ALERGENOS } from '../../cartas'
+import { AlergenosDePlato } from './Alergenos'
 import Img from '../Img'
 import Ofertas from './Ofertas'
 import EnlaceNegocio, { ladoEnlace } from './EnlaceNegocio'
@@ -194,9 +195,7 @@ export default function CartaPolaroid({ carta, negocio }) {
                       </p>
                     )}
                     {p.descripcion && <p className="mt-[0.2rem] text-[0.9rem] leading-[1.35] text-demo-muted [@media(min-height:46rem)]:text-[1rem] [@media(min-height:56rem)]:text-[1.1rem]">{p.descripcion}</p>}
-                    {p.alergenos?.length > 0 && (
-                      <p className="mt-[0.2rem] text-[0.8rem] text-demo-muted [@media(min-height:46rem)]:text-[0.88rem] [@media(min-height:56rem)]:text-[0.95rem]">Alérgenos: {p.alergenos.map(a => ALERGENOS[a]?.nombre.toLowerCase()).join(', ')}</p>
-                    )}
+                    <AlergenosDePlato lista={p.alergenos} className="mt-[0.2rem] text-demo-muted [@media(min-height:46rem)]:text-[0.88rem]" />
                   </div>
                   {/* A la derecha: la foto (si la tiene) y, debajo, el precio */}
                   <div className="flex shrink-0 flex-col items-end gap-[0.4rem]">
