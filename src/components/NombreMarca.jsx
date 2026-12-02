@@ -20,8 +20,9 @@ const TAMANOS = {
 }
 
 /* El nombre del negocio: escrito (lo de siempre) o, si tiene logo, el logo y el nombre juntos (logo, nombre). children:
-   cómo se escribe el nombre en ese diseño, si no es tal cual (por ejemplo, con el & en cursiva) */
-export default function NombreMarca({ nombre, tamano = 'normal', children, debajo = null }) {
+   cómo se escribe el nombre en ese diseño, si no es tal cual (por ejemplo, con el & en cursiva).
+   sinColorTitulo: no coge el color "Título" de la portada (que suele ir sobre una foto oscura y es blanco); lo usan las pantallas de fondo claro, que le ponen el suyo */
+export default function NombreMarca({ nombre, tamano = 'normal', children, debajo = null, sinColorTitulo = false }) {
   const logo = useContext(LogoNegocio)
   const factor = useFactorNombre()
   const rolTitulo = useRol('titulo')
@@ -29,7 +30,7 @@ export default function NombreMarca({ nombre, tamano = 'normal', children, debaj
   // Con otro tamaño, el texto se escala respecto al del diseño
   const escalado = factor === 1 ? contenido : <span style={{ fontSize: `${factor}em` }}>{contenido}</span>
   // Con el color del título elegido, el nombre va de ese color
-  const texto = rolTitulo ? <span style={rolTitulo}>{escalado}</span> : escalado
+  const texto = rolTitulo && !sinColorTitulo ? <span style={rolTitulo}>{escalado}</span> : escalado
   // debajo: algo que va justo debajo del texto del nombre (con logo, a la derecha de él y no debajo de todo el conjunto), como el texto extra de Inicio
   if (!logo) return debajo ? <>{texto}{debajo}</> : texto
   const [alto, ancho] = TAMANOS[tamano]

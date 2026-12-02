@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import PaginaCita from './PaginaCita'
+import { ColoresMiniweb } from '../components/ColoresPortada'
 
 /* Pedir cita con la pantalla nueva: el texto de lo que hacen es opcional, y el botón, el teléfono y el nombre del negocio salen siempre. */
 afterEach(cleanup)
@@ -37,5 +38,21 @@ describe('PaginaCita', () => {
     expect(screen.queryByText('Lo que hacemos')).toBeNull()
     expect(screen.getByText('Pide tu cita')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Pedir cita por WhatsApp' })).toBeTruthy()
+  })
+
+  describe('el nombre de arriba y los colores', () => {
+    const conColores = colores => render(<ColoresMiniweb.Provider value={{ colores }}><PaginaCita pestana={pestana} negocio="LadySalon" /></ColoresMiniweb.Provider>)
+    const colorDe = nombre => screen.getByText(nombre).style.color
+
+    it('no coge el color Título de la portada (blanco sobre la foto), que aquí lo dejaría invisible', () => {
+      conColores({ titulo: '#FFFFFF' })
+      expect(colorDe('LadySalon')).toBe('')
+    })
+
+    it('coge el color Título de Reservar si se ha elegido', () => {
+      conColores({ titulo: '#FFFFFF', reservaTitulo: '#222222' })
+      expect(colorDe('LadySalon')).toBe('rgb(34, 34, 34)')
+      expect(colorDe('Pide tu cita')).toBe('rgb(34, 34, 34)')
+    })
   })
 })

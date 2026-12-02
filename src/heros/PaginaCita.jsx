@@ -29,8 +29,9 @@ export default function PaginaCita({ pestana, negocio }) {
   ].filter(([titulo, texto]) => titulo || texto)
   return (
     <div className="flex h-full flex-col overflow-hidden">
-      <p className="px-[1.25rem] pt-[1.1rem] font-demo-heading text-[1.3rem] font-bold leading-none">
-        <NombreMarca nombre={negocio} />
+      {/* El nombre de arriba: no coge el color del título de la portada (blanco sobre la foto, e invisible en esta pantalla clara) sino el del título de Reservar */}
+      <p style={rolTitulo} className="px-[1.25rem] pt-[1.1rem] font-demo-heading text-[1.3rem] font-bold leading-none">
+        <NombreMarca nombre={negocio} sinColorTitulo />
       </p>
 
       <div>
