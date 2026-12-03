@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useVueltaPestanas from '../lib/useVueltaPestanas'
+import { pestanaDeEntrada } from '../lib/pestanaDeEntrada'
 import { fotoDeRespaldo, fotosDe, tipoComun } from '../fichas/escenas'
 import BarraPestanas from '../fichas/barras'
 import { HEROS } from './index'
@@ -79,7 +80,8 @@ export default function HeroWeb({ hero, nombre, lema, cuerpo, redes, redesTexto 
   const fotosPortada = fotosInicio.length ? fotosInicio : fotosDe0(pestanas)
   // La foto de las páginas sin foto propia: la primera de una pestaña de fotos o, si no hay, la primera de las que lleva la miniweb (la de Inicio)
   const respaldo = fotoDeRespaldo(pestanas) ?? fotosPortada[0]?.src ?? null
-  const [activa, setActiva] = useState(0)
+  // La pestaña de entrada: la primera, salvo que la dirección pida otra (?p=menu, para un QR que abra directamente el menú)
+  const [activa, setActiva] = useState(() => pestanaDeEntrada(pestanas, new URLSearchParams(window.location.search).get('p')))
   // Vuelta de presentación desactivada en las miniwebs, de momento (el último parámetro): para volver a activarla, quitarlo
   const { parar } = useVueltaPestanas(pestanas, setActiva, null, true)
 

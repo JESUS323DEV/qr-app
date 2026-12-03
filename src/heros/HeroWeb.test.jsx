@@ -318,3 +318,27 @@ describe('HeroWeb: Reservar (el formulario que abre WhatsApp)', () => {
     expect(screen.getByText('Elige la hora')).toBeTruthy()
   })
 })
+
+describe('HeroWeb: la pestaña de entrada por la dirección (?p=)', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'))
+  const entrar = busqueda => {
+    window.history.replaceState(null, '', busqueda)
+    pintar(chalaquita)
+  }
+
+  it('sin ?p abre en la primera pestaña', () => {
+    entrar('/')
+    expect(activa(chalaquita.hero.pestanas[0].texto)).toBe(true)
+  })
+
+  it('con ?p=menu abre directamente en el menú', () => {
+    entrar('/?p=menu')
+    expect(activa(chalaquita.hero.pestanas[1].texto)).toBe(true)
+    expect(activa(chalaquita.hero.pestanas[0].texto)).toBe(false)
+  })
+
+  it('con un ?p que no existe, abre en la primera', () => {
+    entrar('/?p=nada')
+    expect(activa(chalaquita.hero.pestanas[0].texto)).toBe(true)
+  })
+})

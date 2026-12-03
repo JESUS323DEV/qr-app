@@ -270,7 +270,7 @@ export default function MiniwebPage({ demo = false }) {
   if (cargando || destino.cargando || horarioDueno.cargando) return null
 
   // Una demo abierta en la raíz (enlaces antiguos) se lleva a /demo/slug; si se llega por un QR impreso (qr_destinos), se queda en su dirección
-  if (negocio?.demo && !demo && destino.slug === slugUrl) return <Navigate to={`/demo/${negocio.slug}`} replace />
+  if (negocio?.demo && !demo && destino.slug === slugUrl) return <Navigate to={`/demo/${negocio.slug}${window.location.search}`} replace />
 
   // En /demo solo hay demos: un cliente ahí no existe
   if (!negocio || (demo && !negocio.demo)) {
